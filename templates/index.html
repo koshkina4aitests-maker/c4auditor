@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C4 Auditor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="card">
+        <h1>C4 Auditor (C2 / DD)</h1>
+        <p class="muted">
+          Загрузите изображение диаграммы, выберите тип схемы и настройте правила
+          анализа.
+        </p>
+
+        <form id="analyze-form">
+          <label class="field">
+            <span>Изображение схемы</span>
+            <input type="file" name="file" accept="image/*" required />
+          </label>
+
+          <label class="field">
+            <span>Тип схемы</span>
+            <select name="schema_type">
+              <option value="c2">C2 (Container)</option>
+              <option value="dd">DD</option>
+            </select>
+          </label>
+
+          <h2>Правила</h2>
+          <div id="rules-container" class="rules-container"></div>
+
+          <button type="submit">Запустить анализ</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Результат анализа</h2>
+        <div id="status" class="muted">Ожидание запуска анализа...</div>
+        <div id="issues"></div>
+        <div id="model"></div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
+
